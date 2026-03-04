@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RamadhanKu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+    background:radial-gradient(circle at top,#0f172a,#020617);
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    transition:background 1s ease;
+}
+
+/* Stars */
+.stars{
+    position:fixed;
+    width:200%;
+    height:200%;
+    background-image:radial-gradient(white 1px,transparent 1px);
+    background-size:50px 50px;
+    opacity:.12;
+    animation:moveStars 120s linear infinite
+}
+@keyframes moveStars{
+    to{transform:translate(-500px,-500px)}
+}
+
+/* Shooting stars */
+.shooting-star{
+    position:fixed;
+    width:2px;height:80px;
+    background:linear-gradient(white,transparent);
+    transform:rotate(45deg);
+    animation:shoot 3s linear infinite;
+    opacity:.7
+}
+.s1{top:15%;left:25%}
+.s2{top:35%;left:75%;animation-delay:1s}
+.s3{top:65%;left:45%;animation-delay:2s}
+@keyframes shoot{
+    from{opacity:0}
+    10%{opacity:1}
+    to{transform:translate(-300px,300px) rotate(45deg);opacity:0}
+}
+
+/* Header */
+.top-header{
+    position:fixed;
+    top:20px;left:20px;
+    padding:10px 18px;
+    border-radius:14px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    font-weight:600
+}
+.top-header::after{
+    content:"";
+    position:absolute;
+    left:10%;bottom:-6px;
+    width:80%;height:2px;
+    background:linear-gradient(90deg,#38bdf8,transparent);
+    animation:glow 2s infinite
+}
+@keyframes glow{
+    50%{box-shadow:0 0 14px #38bdf8;opacity:1}
+}
+
+.container{
+    width:95%;
+    max-width:420px;
+    text-align:center;
+    z-index:2
+}
+
+.greeting{
+    background:rgba(255,255,255,.08);
+    padding:10px 18px;
+    border-radius:50px;
+    backdrop-filter:blur(10px);
+    margin-bottom:20px;
+    font-size:14px
+}
+
+.arabic{font-size:32px;color:#facc15}
+.title{font-size:26px;margin:10px 0}
+.subtitle{font-size:14px;opacity:.6;margin-bottom:25px}
+
+.card{
+    background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+    border-radius:22px;
+    padding:20px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+    margin-bottom:15px
+}
+.card-title{color:#facc15;font-size:14px;margin-bottom:15px}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px
+}
+
+.time-box{
+    background:rgba(255,255,255,.08);
+    border-radius:16px;
+    padding:12px 0;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(56,189,248,.25);
+    box-shadow:0 0 18px rgba(56,189,248,.15);
+}
+.time{font-size:24px;font-weight:600}
+.label{font-size:11px;opacity:.6}
+
+.prayer{
+    display:flex;
+    justify-content:space-around
+}
+.prayer-time{font-size:18px;font-weight:600}
+.prayer-label{font-size:11px;opacity:.5}
+
+/* 🎉 EID MODE */
+.eid-section{
+    display:none;
+    margin-top:20px;
+    padding:25px;
+    border-radius:24px;
+    background:linear-gradient(145deg,#facc15,#f59e0b);
+    color:#1e293b;
+    box-shadow:0 0 60px rgba(250,204,21,.6);
+    animation:fadeIn 1s ease forwards;
+}
+.eid-title{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+.eid-text{
+    font-size:14px;
+    line-height:1.6;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="shooting-star s1"></div>
+<div class="shooting-star s2"></div>
+<div class="shooting-star s3"></div>
+
+<div class="top-header">🌙 RamadhanKu</div>
+
+<div class="container">
+
+    <div class="greeting" id="greeting"></div>
+
+    <div class="arabic">رمضان كريم</div>
+    <div class="title">Ramadhan Kareem</div>
+    <div class="subtitle">Mari sempurnakan ibadah membaca Al-Qur'an bulan ini</div>
+
+    <div class="card" id="countdownCard">
+        <div class="card-title">📅 Menuju Idul Fitri</div>
+        <div class="countdown">
+            <div class="time-box"><div class="time" id="days">00</div><div class="label">HARI</div></div>
+            <div class="time-box"><div class="time" id="hours">00</div><div class="label">JAM</div></div>
+            <div class="time-box"><div class="time" id="minutes">00</div><div class="label">MENIT</div></div>
+            <div class="time-box"><div class="time" id="seconds">00</div><div class="label">DETIK</div></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🕌 Jadwal Puasa Jogja</div>
+        <div class="prayer">
+            <div><div class="prayer-time" id="imsak">--:--</div><div class="prayer-label">IMSAK</div></div>
+            <div><div class="prayer-time" id="maghrib">--:--</div><div class="prayer-label">BUKA</div></div>
+        </div>
+    </div>
+
+    <!-- 🎉 Eid Section -->
+    <div class="eid-section" id="eidSection">
+        <div class="eid-title">🌙✨ Selamat Hari Raya Idul Fitri ✨🌙</div>
+        <div class="eid-text">
+            Taqabbalallahu minna wa minkum 🙏<br><br>
+            Mohon Maaf Lahir & Batin<br>
+            Semoga hati kembali suci,<br>
+            silaturahmi makin erat,<br>
+            dan kebahagiaan menyertai kita semua 🎉
+        </div>
+    </div>
+
+</div>
+
+<audio id="bg-audio" preload="auto">
+    <source src="ambice.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+    document.addEventListener("click",()=>{
+    const audio=document.getElementById("bg-audio");
+    audio.play().catch(()=>{});
+},{once:true});
+
+/* Greeting */
+const g=document.getElementById("greeting");
+const hour=new Date().getHours();
+g.innerText="🌙 "+(hour<11?"Selamat Pagi":hour<15?"Selamat Siang":hour<18?"Selamat Sore":"Selamat Malam");
+
+/* Countdown + Eid Mode */
+const target=new Date("March 20, 2026 00:00:00").getTime();
+const eidSection=document.getElementById("eidSection");
+const countdownCard=document.getElementById("countdownCard");
+
+setInterval(()=>{
+    const diff=target-Date.now();
+
+    if(diff<=0){
+        countdownCard.style.display="none";
+        eidSection.style.display="block";
+        document.body.style.background="linear-gradient(180deg,#0f172a,#1e293b)";
+        confetti({particleCount:200,spread:120,origin:{y:0.6}});
+        return;
+    }
+
+    days.innerText=Math.floor(diff/86400000);
+    hours.innerText=Math.floor(diff/3600000)%24;
+    minutes.innerText=Math.floor(diff/60000)%60;
+    seconds.innerText=Math.floor(diff/1000)%60;
+
+},1000);
+
+/* Prayer API */
+fetch("https://api.aladhan.com/v1/timingsByCity?city=Yogyakarta&country=Indonesia&method=11")
+.then(r=>r.json())
+.then(d=>{
+    imsak.innerText=d.data.timings.Imsak;
+    maghrib.innerText=d.data.timings.Maghrib;
+});
+
+/* Audio Unlock */
+const audio=document.getElementById("bg-audio");
+function unlockAudio(){
+    audio.play().then(()=>{
+        audio.volume=0;
+        let v=0;
+        const fade=setInterval(()=>{
+            v+=.05;
+            audio.volume=v;
+            if(v>=1)clearInterval(fade);
+        },100);
+    }).catch(()=>{});
+}
+document.addEventListener("click",unlockAudio,{once:true});
+document.addEventListener("touchstart",unlockAudio,{once:true});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+/* ====== SET TANGGAL ====== */
+const eidDate = new Date("March 20, 2026 00:00:00").getTime();
+const oneDay = 24 * 60 * 60 * 1000;
+
+/* ====== ELEMENT ====== */
+const eidSection = document.getElementById("eidSection");
+const countdownCard = document.getElementById("countdownCard");
+
+/* ====== FIREWORK FUNCTION ====== */
+function launchFireworks(){
+    setInterval(()=>{
+        confetti({
+            particleCount:120,
+            spread:160,
+            startVelocity:60,
+            origin:{
+                x:Math.random(),
+                y:Math.random()*0.5
+            }
+        });
+    },1500);
+}
+
+/* ====== MODE CHECK ====== */
+setInterval(()=>{
+
+    const now = Date.now();
+    const diff = eidDate - now;
+
+    /* 🎇 H-1 MALAM TAKBIRAN */
+    if(diff <= oneDay && diff > 0){
+
+        document.body.style.background =
+        "linear-gradient(180deg,#1e1b4b,#312e81,#0f172a)";
+
+        countdownCard.querySelector(".card-title").innerText =
+        "🌙✨ Malam Takbiran ✨🌙";
+
+        launchFireworks();
+
+        // Auto play takbir
+        const audio = document.getElementById("bg-audio");
+        audio.src = "takbir.mp3";
+        audio.play().catch(()=>{});
+
+    }
+
+    /* 🎉 HARI H IDUL FITRI */
+    if(diff <= 0){
+
+        countdownCard.style.display="none";
+        eidSection.style.display="block";
+
+        document.body.style.background =
+        "linear-gradient(180deg,#facc15,#f59e0b)";
+
+        confetti({
+            particleCount:300,
+            spread:120,
+            origin:{y:0.6}
+        });
+
+        const audio = document.getElementById("bg-audio");
+        audio.src = "takbir.mp3";
+        audio.play().catch(()=>{});
+
+        return;
+    }
+
+    /* Normal Countdown */
+    days.innerText=Math.floor(diff/86400000);
+    hours.innerText=Math.floor(diff/3600000)%24;
+    minutes.innerText=Math.floor(diff/60000)%60;
+    seconds.innerText=Math.floor(diff/1000)%60;
+
+},1000);
+
+</script>
+</body>
+</html>
